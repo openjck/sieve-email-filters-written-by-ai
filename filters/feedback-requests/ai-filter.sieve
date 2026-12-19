@@ -151,6 +151,11 @@ if anyof (
 }
 
 # Very strong. +8
+# Includes "<verb> feedback" asks ("Please provide feedback for
+# your items", "Leave feedback for your purchase"). Marketplaces
+# use these for post-purchase rating requests, and the bare
+# "feedback" keyword (+6) plus List-Unsubscribe (+2) alone stops
+# just short of the threshold.
 if header :contains "subject" [
   "rate your",
   "rate us",
@@ -173,6 +178,15 @@ if header :contains "subject" [
   "share your experience",
   "share your opinion",
   "give us your feedback",
+  "give feedback",
+  "give your feedback",
+  "provide feedback",
+  "provide your feedback",
+  "provide us feedback",
+  "provide us with feedback",
+  "leave feedback",
+  "leave your feedback",
+  "leave us feedback",
   "your feedback is important"
 ] {
   set "tally" "${tally}xxxxxxxx";
